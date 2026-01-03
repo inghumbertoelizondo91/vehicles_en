@@ -1,0 +1,31 @@
+import pandas as pd
+import plotly.express as px
+import streamlit as st
+
+# Leer los datos
+car_data = pd.read_csv('vehicles_us.csv')
+
+# Título principal de la aplicación
+st.header('Cuadro de Mando de Anuncios de Vehículos')
+
+st.write('Selecciona qué visualización deseas ver para el conjunto de datos de anuncios de coches.')
+
+# Crear casillas de verificación
+build_histogram = st.checkbox('Construir un histograma')
+build_scatter = st.checkbox('Construir un gráfico de dispersión')
+
+# Lógica para el histograma
+if build_histogram:
+    st.write('### Histograma del Odómetro')
+    # Crear un histograma
+    fig_hist = px.histogram(car_data, x="odometer")
+    # Mostrar gráfico interactivo
+    st.plotly_chart(fig_hist, use_container_width=True)
+
+# Lógica para el gráfico de dispersión
+if build_scatter:
+    st.write('### Gráfico de Dispersión: Odómetro vs Precio')
+    # Crear un gráfico de dispersión
+    fig_scatter = px.scatter(car_data, x="odometer", y="price")
+    # Mostrar gráfico interactivo
+    st.plotly_chart(fig_scatter, use_container_width=True)
